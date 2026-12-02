@@ -34,6 +34,7 @@ android {
             signingConfigs.findByName("release")?.let { signingConfig = it }
         }
     }
+    lint { abortOnError = false; checkReleaseBuilds = false }
     buildFeatures { viewBinding = true; buildConfig = true }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = "17" }

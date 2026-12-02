@@ -25,18 +25,23 @@ class DownloadController(private val ctx: Context) {
     }
 
     fun refresh(item: DownloadItem): DownloadItem {
-        dm.query(DownloadManager.Query().setFilterById(item.downloadId)).use { c ->
-            if (!c.moveToFirst()) return item.copy(status = Status.FAILED)
-            val st = c.getInt(c.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS))
-            val got = c.getLong(c.getColumnIndexOrThrow(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR))
-            val total = c.getLong(c.getColumnIndexOrThrow(DownloadManager.COLUMN_TOTAL_SIZE_BYTES))
-            val pct = if (total > 0) (got * 100 / total).toInt() else 0
-            return when (st) {
-                DownloadManager.STATUS_SUCCESSFUL -> item.copy(status = Status.DONE, progress = 100, totalBytes = if (total > 0) total else item.totalBytes)
-                DownloadManager.STATUS_FAILED -> item.copy(status = Status.FAILED)
-                else -> item.copy(progress = pct, totalBytes = if (total > 0) total else item.totalBytes)
+        val c = dm.query(DownloadManager.Query().setFilterById(item.downloadId))
+        var result = item.copy(status = Status.FAILED)
+        try {
+            if (c.moveToFirst()) {
+                val st = c.getInt(c.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS))
+                val got = c.getLong(c.getColumnIndexOrThrow(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR))
+                val total = c.getLong(c.getColumnIndexOrThrow(DownloadManager.COLUMN_TOTAL_SIZE_BYTES))
+                val pct = if (total > 0) (got * 100 / total).toInt() else 0
+                val size = if (total > 0) total else item.totalBytes
+                result = when (st) {
+                    DownloadManager.STATUS_SUCCESSFUL -> item.copy(status = Status.DONE, progress = 100, totalBytes = size)
+                    DownloadManager.STATUS_FAILED -> item.copy(status = Status.FAILED)
+                    else -> item.copy(progress = pct, totalBytes = size)
+                }
             }
-        }
+        } finally { c.close() }
+        return result
     }
 
     fun uriFor(item: DownloadItem): Uri? = dm.getUriForDownloadedFile(item.downloadId)
