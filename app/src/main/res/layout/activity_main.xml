@@ -1,0 +1,5 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:fitsSystemWindows="true">
+    <androidx.fragment.app.FragmentContainerView android:id="@+id/container" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+    <TextView android:id="@+id/footer" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:padding="6dp" android:text="@string/brand_line" android:textColor="@color/muted" android:textSize="11sp" android:fontFamily="monospace"/>
+    <com.google.android.material.bottomnavigation.BottomNavigationView android:id="@+id/nav" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@color/surface" app:menu="@menu/nav" app:itemIconTint="@color/neon_cyan" app:itemTextColor="@color/neon_cyan"/>
+</LinearLayout>

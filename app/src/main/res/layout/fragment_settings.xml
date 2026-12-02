@@ -1,0 +1,7 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="20dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SETTINGS" android:textColor="@color/neon_cyan" android:textSize="20sp" android:fontFamily="monospace" android:textStyle="bold"/>
+    <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/swWifi" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="Download on Wi-Fi only" android:textColor="@color/text"/>
+    <com.google.android.material.button.MaterialButton android:id="@+id/btnClear" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="Clear history and downloaded files" style="@style/Widget.Material3.Button.OutlinedButton"/>
+    <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:text="@string/brand_line" android:textColor="@color/neon_magenta" android:fontFamily="monospace" android:textSize="12sp"/>
+</LinearLayout>

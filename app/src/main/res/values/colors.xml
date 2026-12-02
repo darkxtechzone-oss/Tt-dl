@@ -1,0 +1,8 @@
+<resources>
+    <color name="bg">#05060A</color>
+    <color name="surface">#0D1117</color>
+    <color name="neon_cyan">#00F0FF</color>
+    <color name="neon_magenta">#FF2BD6</color>
+    <color name="text">#E6EDF3</color>
+    <color name="muted">#7D8590</color>
+</resources>

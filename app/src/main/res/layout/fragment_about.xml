@@ -1,0 +1,7 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical" android:padding="24dp">
+    <ImageView android:layout_width="120dp" android:layout_height="120dp" android:src="@drawable/ic_logo" android:contentDescription="logo"/>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="DARKX TECH" android:textColor="@color/neon_cyan" android:textSize="26sp" android:textStyle="bold" android:fontFamily="monospace"/>
+    <TextView android:id="@+id/version" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/muted"/>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/dev_credit" android:textColor="@color/neon_magenta" android:fontFamily="monospace"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:gravity="center" android:textColor="@color/muted" android:text="On-device only — no servers, no tracking. Uses TikTok's documented oEmbed for previews and Android DownloadManager for authorized direct video files. Not affiliated with TikTok."/>
+</LinearLayout>
